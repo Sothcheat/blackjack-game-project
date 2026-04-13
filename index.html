@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>BlackJack</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+        <link rel="stylesheet" href="./index.css" />
+    </head>
+    <body>
+        <div class="container">
+
+            <div class="header">
+                <h1>BlackJack</h1>
+                <div class="header-divider">
+                    <div class="suit-row">
+                        <span>♠</span><span>♥</span><span>♦</span><span>♣</span>
+                    </div>
+                </div>
+            </div>
+
+            <p id="message-el">Place your bet to begin.</p>
+
+            <div class="table-area">
+
+                <div class="hand-panel">
+                    <div class="hand-label">Dealer</div>
+                    <div class="hand-info">
+                        <p id="dealer-el">Dealer John</p>
+                        <div class="cards-sum">
+                            <div class="card-display" id="dealer-card-el">
+                                <div class="cards-placeholder">
+                                    <div class="card-placeholder"></div>
+                                    <div class="card-placeholder"></div>
+                                </div>
+                            </div>
+                            <div class="sum-badge" id="dealer-sum-el">Sum: —</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vs-divider">
+                    <span class="vs-text">vs</span>
+                </div>
+
+                <div class="hand-panel">
+                    <div class="hand-label">Player</div>
+                    <div class="hand-info">
+                        <div class="name-chips">
+                            <p class="player-name">Sothcheat</p>
+                            <p id="player-el">Chips: $500</p>
+                        </div>
+                        <div class="cards-sum">
+                            <div class="card-display" id="card-el">
+                                <div class="cards-placeholder">
+                                    <div class="card-placeholder"></div>
+                                    <div class="card-placeholder"></div>
+                                </div>
+                            </div>
+                            <div class="sum-badge" id="sum-el">Sum: —</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="bet-area">
+                <span class="bet-label">Bet</span>
+                <input type="number" id="bet-input" placeholder="Amount" min="1" />
+                <div class="quick-bets">
+                    <button class="chip-btn chip-5"   onclick="quickBet(5)">$5</button>
+                    <button class="chip-btn chip-10"  onclick="quickBet(10)">$10</button>
+                    <button class="chip-btn chip-25"  onclick="quickBet(25)">$25</button>
+                    <button class="chip-btn chip-50"  onclick="quickBet(50)">$50</button>
+                    <button class="chip-btn chip-100" onclick="quickBet(100)">$100</button>
+                </div>
+                <button class="btn-primary" onclick="placeBet()">Place Bet</button>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn-primary" onclick="startGame()">Deal</button>
+                <button class="btn-secondary" onclick="newCard()">Hit</button>
+                <button class="btn-danger" onclick="stand()">Stand</button>
+            </div>
+
+            <p class="footer">♠ &nbsp; House rules apply &nbsp; ♠</p>
+        </div>
+
+        <script src="./script/index.js"></script>
+        <script>
+            function quickBet(amount) {
+                document.getElementById('bet-input').value = amount;
+            }
+        </script>
+    </body>
+</html>
